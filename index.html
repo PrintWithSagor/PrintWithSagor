@@ -667,6 +667,7 @@ window.adminLogin = async function() {} catch (error) {
     await signInWithEmailAndPassword(auth, email, password);
     alert("Admin Login Successful!");
     window.loadAdminOrders();
+    document.getElementById("adminPanel").style.display = "block";
   } catch (error) {
     alert("Login Failed: " + error.message);
   }
