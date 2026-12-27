@@ -4,127 +4,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrintWithSagor - Online Printing</title>
-
+<title>PrintWithSagor | Premium Online Printing</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{--gold:#d9b45b;--gold2:#f5d98b;--black:#090909;--panel:#151515;--muted:#aaa}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
-header{background:#102a56;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h2{color:#fff}
-nav a{color:white;text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#12366d,#1675d1);color:white}
-.hero h1{font-size:36px;margin-bottom:15px}
-.hero p{font-size:17px}
-.container{max-width:900px;margin:30px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 18px #00000012;margin-bottom:25px}
-h2{margin-bottom:18px;color:#12366d}
-input,select{width:100%;padding:13px;margin:9px 0 15px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
-button{background:#1266c5;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer;font-size:15px;margin:5px}
-button:hover{background:#084b98}
-.secondary{background:#263b58}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.service{background:#eef5ff;padding:22px;text-align:center;border-radius:10px;font-weight:bold}
-.message{margin-top:12px;font-size:14px;overflow-wrap:anywhere}
-footer{text-align:center;padding:25px;background:#102a56;color:white}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:#fff;font-family:'DM Sans',Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29231a;background:#0b0b0b;position:sticky;top:0;z-index:10}
+.logo{font-family:'Playfair Display',serif;font-size:25px;color:var(--gold2);font-weight:700}
+.logo span{color:white}
+nav{display:flex;gap:27px;align-items:center}
+nav a{font-size:14px;color:#ddd}
+nav a:hover{color:var(--gold)}
+.navbtn,.goldbtn{background:linear-gradient(135deg,#f3d98e,#bd9140);color:#111;padding:12px 21px;border-radius:5px;font-weight:700;border:0;cursor:pointer;display:inline-block}
+.menu{display:none;background:none;color:var(--gold);font-size:27px;border:0}
+.hero{min-height:570px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 85% 45%,#403018 0%,#17120b 25%,#090909 65%)}
+.hero-content{max-width:700px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700;margin-bottom:24px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,72px);line-height:1.12;margin-bottom:23px}
+h1 span,.gold{color:var(--gold2)}
+.hero p{color:#c3c3c3;font-size:17px;line-height:1.8;max-width:550px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.outlinebtn{border:1px solid var(--gold);padding:12px 21px;border-radius:5px;color:var(--gold2);font-weight:600}
+.stats{display:flex;gap:50px;margin-top:55px;flex-wrap:wrap}
+.stat strong{display:block;color:var(--gold2);font-size:25px}
+.stat small{color:#999}
+.section{padding:85px 8%}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{color:var(--gold);letter-spacing:3px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:38px;margin:12px 0}
+.section-head p{color:#aaa}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service{background:linear-gradient(145deg,#1d1d1d,#101010);border:1px solid #332a1a;padding:28px 22px;border-radius:10px;transition:.25s}
+.service:hover{transform:translateY(-5px);border-color:var(--gold)}
+.service .symbol{font-size:31px;margin-bottom:18px}
+.service h3{color:var(--gold2);margin-bottom:10px}
+.service p{color:#aaa;font-size:14px;line-height:1.7}
+.account-area{background:#111}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:25px;max-width:1000px;margin:auto}
+.card{background:#191919;border:1px solid #393020;padding:30px;border-radius:10px}
+.card h3{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:20px;color:var(--gold2)}
+label{display:block;color:#ccc;font-size:13px;margin:13px 0 7px}
+input,select{width:100%;padding:13px;background:#0c0c0c;border:1px solid #49402e;color:white;border-radius:5px;font-size:14px}
+input:focus,select:focus{outline:1px solid var(--gold)}
+.card button{margin-top:15px;width:100%}
+.message{font-size:13px;color:var(--gold2);margin-top:13px;overflow-wrap:anywhere}
+#userPanel{display:none}
+#userEmail{color:var(--gold2);margin:10px 0}
+.order-note{color:#aaa;font-size:13px;line-height:1.7;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.step{padding:25px;border:1px solid #332a1a;border-radius:9px}
+.step b{font-size:32px;color:var(--gold)}
+.step h3{margin:12px 0;color:var(--gold2)}
+.step p{color:#aaa;font-size:14px;line-height:1.6}
+.cta{text-align:center;background:linear-gradient(120deg,#2d2110,#111);padding:65px 20px}
+.cta h2{font-family:'Playfair Display',serif;font-size:35px;margin-bottom:14px}
+.cta p{color:#bbb;margin-bottom:25px}
+footer{padding:35px 8%;text-align:center;border-top:1px solid #29231a;color:#888;font-size:13px;line-height:2}
+footer strong{color:var(--gold2)}
+.whatsapp{position:fixed;right:22px;bottom:22px;background:#168c50;color:white;padding:14px 19px;border-radius:30px;font-weight:bold;z-index:20;box-shadow:0 5px 20px #000}
+@media(max-width:850px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+header{height:70px;padding:0 5%}
+.menu{display:block}
+nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#111;padding:22px;flex-direction:column}
+nav.show{display:flex}
+.hero{padding:75px 7%;min-height:510px}
+.section{padding:65px 6%}
+.columns{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+.stats{gap:25px}
+.section-head h2{font-size:30px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
-<h2>PrintWithSagor</h2>
-<nav>
+<a href="#home" class="logo">Print<span>With</span>Sagor</a>
+<button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+<nav id="nav">
 <a href="#home">Home</a>
 <a href="#services">Services</a>
-<a href="#account">Account</a>
-<a href="#order">Order</a>
+<a href="#how">How It Works</a>
+<a href="#account">My Account</a>
+<a href="#order" class="navbtn">Place Order</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
-<h1>Print Your Documents Online</h1>
-<p>Upload your documents and get printing services easily.</p>
+<div class="hero-content">
+<div class="eyebrow">YOUR DOCUMENTS. OUR PRECISION.</div>
+<h1>Premium Printing.<br><span>Made Simple.</span></h1>
+<p>Print your documents with ease. Upload your PDF, choose your printing preferences and get ready for quality printing service.</p>
+<div class="hero-actions">
+<a class="goldbtn" href="#order">Start Printing →</a>
+<a class="outlinebtn" href="#services">Explore Services</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>01</strong><small>Easy Online Ordering</small></div>
+<div class="stat"><strong>HD</strong><small>Quality Printing</small></div>
+<div class="stat"><strong>24/7</strong><small>Online Access</small></div>
+</div>
+</div>
 </section>
 
-<div class="container">
-
-<section class="card" id="account">
-<h2>Login / Create Account</h2>
-
-<div id="authForm">
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email">
-
-<label>Password</label>
-<input type="password" id="password" placeholder="Minimum 6 characters">
-
-<button id="signupBtn">Create Account</button>
-<button id="loginBtn" class="secondary">Login</button>
+<section class="section" id="services">
+<div class="section-head">
+<small>WHAT WE OFFER</small>
+<h2>Our Printing Services</h2>
+<p>Everything you need, all in one place.</p>
 </div>
-
-<div id="userPanel" style="display:none">
-<p>You are logged in as:</p>
-<p id="userEmail" class="message"></p>
-<button id="logoutBtn">Logout</button>
-</div>
-
-<p id="authMessage" class="message"></p>
-</section>
-
-<section class="card" id="services">
-<h2>Our Services</h2>
 <div class="services">
-<div class="service">📄 A4 Printing</div>
-<div class="service">🖨️ Colour Printing</div>
-<div class="service">📑 Black & White</div>
-<div class="service">📚 Document Printing</div>
+<div class="service"><div class="symbol">📄</div><h3>Document Printing</h3><p>Professional document printing for your everyday needs.</p></div>
+<div class="service"><div class="symbol">🖨️</div><h3>Colour Printing</h3><p>Bring your documents to life with colour printing.</p></div>
+<div class="service"><div class="symbol">📑</div><h3>Black & White</h3><p>Clear and economical black and white printing.</p></div>
+<div class="service"><div class="symbol">📚</div><h3>Bulk Printing</h3><p>Multiple copies for notes, projects and documents.</p></div>
 </div>
 </section>
 
-<section class="card" id="order">
-<h2>Print Order</h2>
-<p>Order submission will be connected in the next step.</p>
+<section class="section account-area" id="account">
+<div class="section-head">
+<small>WELCOME BACK</small>
+<h2>Your Personal Account</h2>
+<p>Create an account or sign in to continue.</p>
+</div>
+<div class="columns">
+<div class="card" id="authForm">
+<h3>Login / Sign Up</h3>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+<label>Password</label>
+<input type="password" id="password" placeholder="Minimum 6 characters" autocomplete="current-password">
+<button class="goldbtn" id="signupBtn">Create Account</button>
+<button class="outlinebtn" id="loginBtn" style="width:100%;margin:12px 0 0">Login to Account</button>
+<p class="message" id="authMessage" role="status"></p>
+</div>
+<div class="card">
+<div id="userPanel">
+<h3>Account Active</h3>
+<p>You are signed in as:</p>
+<p id="userEmail"></p>
+<button class="goldbtn" id="logoutBtn">Logout</button>
+</div>
+<div id="guestInfo">
+<h3>Why Join Us?</h3>
+<p style="color:#bbb;line-height:2">✓ Easy account access<br>✓ Convenient online printing<br>✓ Simple order process<br>✓ Access from mobile or computer</p>
+</div>
+</div>
+</div>
+</section>
 
+<section class="section" id="how">
+<div class="section-head">
+<small>SIMPLE PROCESS</small>
+<h2>How It Works</h2>
+<p>Three simple steps to get started.</p>
+</div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Choose Service</h3><p>Select the printing service you need.</p></div>
+<div class="step"><b>02</b><h3>Upload Document</h3><p>Select your PDF and printing preferences.</p></div>
+<div class="step"><b>03</b><h3>Confirm Order</h3><p>Our online order system will be connected next.</p></div>
+</div>
+</section>
+
+<section class="section account-area" id="order">
+<div class="section-head">
+<small>GET STARTED</small>
+<h2>Print Order Request</h2>
+<p>Prepare your printing requirements.</p>
+</div>
+<div class="card" style="max-width:650px;margin:auto">
 <label>Your Name</label>
-<input type="text" placeholder="Enter your name">
-
+<input type="text" id="customerName" placeholder="Enter your full name">
 <label>Phone Number</label>
-<input type="tel" placeholder="Enter phone number">
-
-<label>Select PDF File</label>
-<input type="file" accept=".pdf">
-
+<input type="tel" id="phone" placeholder="Enter phone number">
+<label>Upload PDF Document</label>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
 <label>Paper Size</label>
-<select>
-<option>A4</option>
-<option>A3</option>
-<option>Legal</option>
-<option>Letter</option>
-</select>
-
+<select id="paper"><option>A4</option><option>A3</option><option>Legal</option><option>Letter</option></select>
 <label>Print Type</label>
-<select>
-<option>Black & White</option>
-<option>Colour</option>
-</select>
-
+<select id="printType"><option>Black & White</option><option>Colour</option></select>
 <label>Number of Copies</label>
-<input type="number" min="1" value="1">
-
-<button type="button" onclick="alert('Order system will be activated in the next step.')">
-Continue
-</button>
+<input type="number" id="copies" min="1" value="1">
+<button class="goldbtn" type="button" id="orderBtn">Prepare Order</button>
+<p class="message" id="orderMessage"></p>
+<p class="order-note">Note: This is currently a preview form. Online order submission and payment are not active yet. Please do not treat this as a confirmed order.</p>
+</div>
 </section>
 
-</div>
+<section class="cta">
+<h2>Ready to Print Smarter?</h2>
+<p>PrintWithSagor — quality, convenience and simplicity.</p>
+<a href="#order" class="goldbtn">Get Started Today →</a>
+</section>
 
 <footer>
-<p>© 2026 PrintWithSagor. All Rights Reserved.</p>
+<strong>PrintWithSagor</strong><br>
+Premium Online Printing Service<br>
+© 2026 PrintWithSagor. All Rights Reserved.
 </footer>
+
+<a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-
 import {
 getAuth,
 createUserWithEmailAndPassword,
@@ -150,63 +237,90 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const authMessage = document.getElementById("authMessage");
 
+function showAuthError(error) {
+const messages = {
+"auth/email-already-in-use": "This email already has an account. Please login.",
+"auth/invalid-email": "Please enter a valid email address.",
+"auth/weak-password": "Password must be at least 6 characters.",
+"auth/invalid-credential": "Email or password is incorrect.",
+"auth/network-request-failed": "Network error. Please check your internet."
+};
+authMessage.textContent = messages[error.code] || "Something went wrong. Please try again.";
+}
+
 document.getElementById("signupBtn").addEventListener("click", async () => {
 const email = emailInput.value.trim();
 const password = passwordInput.value;
-
 if (!email || !password) {
-authMessage.textContent = "Please enter email and password.";
+authMessage.textContent = "Please enter your email and password.";
 return;
 }
-
+authMessage.textContent = "Creating your account...";
 try {
 await createUserWithEmailAndPassword(auth, email, password);
 authMessage.textContent = "Account created successfully!";
 } catch (error) {
-authMessage.textContent = error.message;
+showAuthError(error);
 }
 });
 
 document.getElementById("loginBtn").addEventListener("click", async () => {
 const email = emailInput.value.trim();
 const password = passwordInput.value;
-
 if (!email || !password) {
-authMessage.textContent = "Please enter email and password.";
+authMessage.textContent = "Please enter your email and password.";
 return;
 }
-
+authMessage.textContent = "Logging in...";
 try {
 await signInWithEmailAndPassword(auth, email, password);
 authMessage.textContent = "Login successful!";
 } catch (error) {
-authMessage.textContent = error.message;
+showAuthError(error);
 }
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
 try {
 await signOut(auth);
-authMessage.textContent = "Logged out successfully.";
+authMessage.textContent = "You have logged out.";
 } catch (error) {
-authMessage.textContent = error.message;
+authMessage.textContent = "Logout failed. Please try again.";
 }
 });
 
 onAuthStateChanged(auth, (user) => {
-const authForm = document.getElementById("authForm");
-const userPanel = document.getElementById("userPanel");
+document.getElementById("authForm").style.display = user ? "none" : "block";
+document.getElementById("userPanel").style.display = user ? "block" : "none";
+document.getElementById("guestInfo").style.display = user ? "none" : "block";
+if (user) document.getElementById("userEmail").textContent = user.email;
+});
 
-if (user) {
-authForm.style.display = "none";
-userPanel.style.display = "block";
-document.getElementById("userEmail").textContent = user.email;
-} else {
-authForm.style.display = "block";
-userPanel.style.display = "none";
+document.getElementById("menuBtn").addEventListener("click", () => {
+document.getElementById("nav").classList.toggle("show");
+});
+
+document.querySelectorAll("#nav a").forEach(link => {
+link.addEventListener("click", () => document.getElementById("nav").classList.remove("show"));
+});
+
+document.getElementById("orderBtn").addEventListener("click", () => {
+const name = document.getElementById("customerName").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const file = document.getElementById("pdfFile").files[0];
+const copies = Number(document.getElementById("copies").value);
+const message = document.getElementById("orderMessage");
+
+if (!name || !phone || !file || !copies || copies < 1) {
+message.textContent = "Please fill all fields and select a PDF.";
+return;
 }
+if (file.type !== "application/pdf") {
+message.textContent = "Please select a PDF file.";
+return;
+}
+message.textContent = "Details checked. Actual order submission will be enabled in the next step.";
 });
 </script>
-
 </body>
 </html>
