@@ -464,6 +464,9 @@ footer strong { color:var(--gold); }
         <input type="password" id="signupPassword" placeholder="Minimum 6 characters">
       </div>
       <button class="gold-btn full" onclick="signup()">Sign Up</button>
+      <button class="gold-btn full" onclick="googleLogin()" style="margin-top:12px;">
+  Continue with Google
+</button>
       <div class="message" id="signupMessage"></div>
     </div>
 
@@ -571,6 +574,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/fireba
 
 import {
   getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
@@ -589,7 +594,16 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
+window.googleLogin = async function() {
+  try {
+    await signInWithPopup(auth, googleProvider);
+    alert("Google Login Successful!");
+  } catch (error) {
+    alert(error.message);
+  }
+};
 window.signup = async function() {
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
