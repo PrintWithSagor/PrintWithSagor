@@ -525,7 +525,7 @@ footer strong { color:var(--gold); }
       <label>Additional Details</label>
       <textarea id="details" placeholder="Write your requirements"></textarea>
     </div>
-    <button class="gold-btn full" onclick="previewOrder()">Preview Requirements</button>
+    <button class="gold-btn full" onclick="submitOrder()">Submit Order</button>
     <div class="message" id="orderMessage"></div>
   </div>
 </section>
@@ -581,6 +581,12 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAbVQFbAvGQrlNZ2WgNP-vY_ko0fQhfEc8",
@@ -594,6 +600,42 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
+window.submitOrder = async function() {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const service = document.getElementById("service").value;
+  const quantity = Number(document.getElementById("quantity").value);
+  const details = document.getElementById("details").value.trim();
+
+  if (!name || !phone || !service || !Number.isInteger(quantity) || quantity < 1) {
+    alert("Please fill all required fields correctly.");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "orders"), {
+      userId: user.uid,
+      name,
+      phone,
+      service,
+      quantity,
+      details,
+      createdAt: serverTimestamp()
+    });
+
+    alert("Order saved successfully!");
+  } catch (error) {
+    alert("Order save failed: " + error.message);
+  }
+};
 const googleProvider = new GoogleAuthProvider();
 
 window.googleLogin = async function() {
