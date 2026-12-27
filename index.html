@@ -601,7 +601,7 @@ const db = getFirestore(app);
   window.loadAdminOrders = async function() {
   const user = auth.currentUser;
 
-  if (!user || user.email !== "sfrider06@gmail.com") {
+  if (!user || user.email !== "sagor040125@gmail.com") {
     alert("Admin access denied!");
     return;
   }
@@ -629,7 +629,7 @@ const db = getFirestore(app);
 window.adminLogin = async function() {
   const email = prompt("Enter Admin Email:");
 
-  if (email !== "sfrider06@gmail.com") {
+  if (email !== "sagor040125@gmail.com") {
     alert("Access Denied! You are not Admin.");
     return;
   }
