@@ -394,6 +394,9 @@ footer strong { color:var(--gold); }
 
     <p id="accountStatus">You are not logged in.</p>
     <button class="gold-btn full" onclick="logout()">Logout</button>
+    <button class="gold-btn full" onclick="adminLogin()" style="margin-top:12px;">
+  Admin Dashboard
+</button>
   </div>
 </div>
 
@@ -578,6 +581,7 @@ import {
   getFirestore,
   collection,
   addDoc,
+  getDocs,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -594,6 +598,51 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  window.loadAdminOrders = async function() {
+  const user = auth.currentUser;
+
+  if (!user || user.email !== "sfrider06@gmail.com") {
+    alert("Admin access denied!");
+    return;
+  }
+
+  try {
+    const snapshot = await getDocs(collection(db, "orders"));
+
+    let result = "CUSTOMER ORDERS\n\n";
+
+    snapshot.forEach((doc) => {
+      const order = doc.data();
+      result += "Name: " + order.name + "\n";
+      result += "Phone: " + order.phone + "\n";
+      result += "Service: " + order.service + "\n";
+      result += "Quantity: " + order.quantity + "\n";
+      result += "Details: " + order.details + "\n";
+      result += "-------------------\n";
+    });
+
+    alert(result || "No orders found");
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+};
+window.adminLogin = async function() {
+  const email = prompt("Enter Admin Email:");
+
+  if (email !== "sfrider06@gmail.com") {
+    alert("Access Denied! You are not Admin.");
+    return;
+  }
+
+  const password = prompt("Enter Admin Password:");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Admin Login Successful!");
+  } catch (error) {
+    alert("Login Failed: " + error.message);
+  }
+};
 window.submitOrder = async function() {
   const user = auth.currentUser;
 
