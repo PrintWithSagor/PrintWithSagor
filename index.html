@@ -1,68 +1,639 @@
 
-/* PREMIUM 3D GOLD EFFECT */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintWithSagor | Premium Printing</title>
 
-.hero h1 {
-  text-shadow:
-    2px 2px 0 #8b682c,
-    4px 4px 0 #5c421c,
-    7px 9px 15px rgba(0,0,0,.9);
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d6ad55;
+  --gold-light: #ffe6a0;
+  --black: #080808;
+  --card: #151515;
+  --muted: #aaa;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--black);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button,input,select,textarea { font:inherit; }
+
+header {
+  min-height:76px;
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#0d0d0d;
+  border-bottom:1px solid #332716;
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
 .logo {
-  text-shadow: 0 0 12px rgba(245,217,139,.55);
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:2px 2px 0 #72521e,4px 5px 0 #33230d,0 8px 15px #000;
 }
 
-.goldbtn, .navbtn {
-  box-shadow:
-    0 5px 0 #80602b,
-    0 9px 18px rgba(217,180,91,.25);
-  transition: all .25s ease;
-  transform: translateY(0);
+nav { display:flex; gap:25px; align-items:center; }
+
+nav a {
+  color:#ddd;
+  text-decoration:none;
+  font-size:14px;
+  transition:.3s;
 }
 
-.goldbtn:hover, .navbtn:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 9px 0 #80602b,
-    0 15px 28px rgba(217,180,91,.4);
+nav a:hover { color:var(--gold); }
+
+.gold-btn {
+  display:inline-block;
+  padding:12px 23px;
+  border:1px solid #f8d98d;
+  border-radius:8px;
+  background:linear-gradient(145deg,#ffe6a0,#c18c30);
+  color:#171008;
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 5px 0 #805b20,0 9px 18px #000;
+  transition:.2s;
 }
 
-.goldbtn:active, .navbtn:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #80602b;
+.gold-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 0 #805b20,0 13px 22px #000;
 }
 
-.service, .card, .step {
-  box-shadow:
-    0 8px 18px rgba(0,0,0,.4),
-    inset 0 1px 1px rgba(255,255,255,.06);
-  transition: transform .3s ease, box-shadow .3s ease;
+.gold-btn:active {
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #805b20;
 }
 
-.service:hover, .card:hover, .step:hover {
-  transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-7px);
-  box-shadow:
-    0 18px 35px rgba(0,0,0,.6),
-    0 0 20px rgba(217,180,91,.16);
-  border-color: #d9b45b;
-}
-
-.service .symbol {
-  filter: drop-shadow(3px 5px 4px rgba(217,180,91,.35));
-}
-
-.section-head h2 {
-  text-shadow: 0 4px 12px rgba(217,180,91,.2);
+.menu-btn {
+  display:none;
+  color:var(--gold);
+  background:none;
+  border:0;
+  font-size:28px;
+  cursor:pointer;
 }
 
 .hero {
-  box-shadow: inset 0 -30px 50px rgba(0,0,0,.3);
+  min-height:570px;
+  padding:100px 8%;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 40%,#493417 0%,transparent 40%),
+    linear-gradient(120deg,#090909,#17120a 70%,#090909);
 }
 
-input, select {
-  box-shadow: inset 0 3px 8px rgba(0,0,0,.45);
+.hero-content { max-width:750px; }
+
+.tag {
+  color:var(--gold);
+  border:1px solid #80612e;
+  border-radius:30px;
+  padding:8px 15px;
+  display:inline-block;
+  margin-bottom:24px;
+  font-size:12px;
+  letter-spacing:2px;
 }
 
-input:focus, select:focus {
-  box-shadow: 0 0 15px rgba(217,180,91,.25);
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.12;
+  margin-bottom:22px;
+  text-shadow:2px 2px 0 #8b682c,4px 4px 0 #5c421c,7px 9px 15px rgba(0,0,0,.9);
 }
+
+.hero h1 span { color:var(--gold-light); }
+
+.hero p {
+  color:#c5c5c5;
+  font-size:17px;
+  line-height:1.8;
+  max-width:570px;
+  margin-bottom:30px;
+}
+
+.section { padding:85px 7%; }
+
+.section-heading { text-align:center; margin-bottom:45px; }
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:clamp(30px,5vw,43px);
+  margin-bottom:12px;
+}
+
+.section-heading p { color:var(--muted); }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:-35px;
+  padding:0 7%;
+  position:relative;
+}
+
+.stat {
+  background:linear-gradient(145deg,#1e1e1e,#101010);
+  border:1px solid #49371c;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 25px #000;
+}
+
+.stat h3 { color:var(--gold); font-size:29px; }
+.stat p { color:#aaa; font-size:13px; margin-top:5px; }
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.service-card {
+  background:linear-gradient(145deg,#202020,#101010);
+  border:1px solid #49371c;
+  border-radius:15px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 12px 25px #000;
+  transition:.3s;
+}
+
+.service-card:hover {
+  transform:translateY(-9px) rotateX(3deg);
+  border-color:var(--gold);
+  box-shadow:0 15px 35px #6e4c1d33;
+}
+
+.service-icon { font-size:43px; margin-bottom:17px; }
+.service-card h3 { color:var(--gold); margin-bottom:12px; }
+.service-card p { color:#aaa; font-size:13px; line-height:1.7; }
+
+.dark-section { background:#101010; }
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.step {
+  padding:28px;
+  background:#191919;
+  border:1px solid #3e301c;
+  border-radius:12px;
+}
+
+.step-number {
+  font-size:30px;
+  color:var(--gold);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.step h3 { margin-bottom:10px; }
+.step p { color:#aaa; font-size:14px; line-height:1.7; }
+
+.auth-wrap {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  max-width:950px;
+  margin:auto;
+}
+
+.panel {
+  background:linear-gradient(145deg,#1c1c1c,#101010);
+  border:1px solid #59421e;
+  border-radius:15px;
+  padding:30px;
+  box-shadow:0 15px 35px #000;
+}
+
+.panel h3 {
+  color:var(--gold);
+  font-size:23px;
+  margin-bottom:20px;
+}
+
+.field { margin-bottom:15px; }
+
+.field label {
+  display:block;
+  font-size:13px;
+  color:#ccc;
+  margin-bottom:7px;
+}
+
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #514124;
+  border-radius:8px;
+  outline:none;
+  background:#090909;
+  color:white;
+  box-shadow:inset 2px 2px 7px #000;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--gold);
+}
+
+.field textarea { min-height:100px; resize:vertical; }
+
+.full { width:100%; }
+
+.message {
+  color:var(--gold-light);
+  font-size:13px;
+  margin-top:13px;
+  min-height:18px;
+  line-height:1.5;
+}
+
+#accountStatus { color:var(--gold-light); margin-bottom:15px; }
+
+.cta {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#493417,#111 70%);
+  padding:75px 20px;
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--gold-light);
+  font-size:clamp(30px,5vw,45px);
+  margin-bottom:15px;
+}
+
+.cta p { color:#ccc; margin-bottom:25px; }
+
+footer {
+  background:#070707;
+  border-top:1px solid #3b2b17;
+  padding:35px 7%;
+  text-align:center;
+  color:#999;
+  line-height:2;
+}
+
+footer strong { color:var(--gold); }
+
+.whatsapp {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:99;
+  background:#20c96b;
+  color:white;
+  text-decoration:none;
+  border-radius:50px;
+  padding:14px 19px;
+  font-weight:800;
+  box-shadow:0 5px 20px #000;
+}
+
+@media(max-width:850px) {
+  .services { grid-template-columns:repeat(2,1fr); }
+  nav { gap:13px; }
+}
+
+@media(max-width:650px) {
+  header { padding:15px 5%; }
+  .menu-btn { display:block; }
+  nav {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:#101010;
+    padding:20px;
+    flex-direction:column;
+    border-bottom:1px solid #49371c;
+  }
+  nav.show { display:flex; }
+  .hero { padding:75px 6%; min-height:500px; }
+  .stats { padding:0 5%; gap:8px; }
+  .stat { padding:17px 8px; }
+  .stat h3 { font-size:22px; }
+  .stat p { font-size:11px; }
+  .section { padding:65px 5%; }
+  .services { grid-template-columns:1fr 1fr; gap:12px; }
+  .service-card { padding:22px 12px; }
+  .steps,.auth-wrap { grid-template-columns:1fr; }
+  .panel { padding:23px; }
+}
+
+@media(max-width:380px) {
+  .services { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PrintWithSagor</div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#how" onclick="toggleMenu()">How It Works</a>
+    <a href="#account" onclick="toggleMenu()">Account</a>
+    <a href="#order" class="gold-btn" onclick="toggleMenu()">Order Now</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">YOUR DIGITAL PRINTING PARTNER</div>
+    <h1>Print Your Ideas<br>With <span>Style.</span></h1>
+    <p>
+      Welcome to PrintWithSagor. Your destination for quality printing,
+      photocopy, document services and more. Simple, fast and convenient.
+    </p>
+    <a href="#order" class="gold-btn">Start Your Order →</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><h3>HD</h3><p>Print Quality</p></div>
+  <div class="stat"><h3>24/7</h3><p>Online Access</p></div>
+  <div class="stat"><h3>Easy</h3><p>Ordering Experience</p></div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-heading">
+    <h2>Our Services</h2>
+    <p>Printing solutions for your everyday needs.</p>
+  </div>
+
+  <div class="services">
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <h3>Photocopy</h3>
+      <p>Black and white document photocopy services.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖨️</div>
+      <h3>Colour Print</h3>
+      <p>Colour document and image printing services.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪪</div>
+      <h3>Photo Print</h3>
+      <p>Photo printing and document photo services.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📑</div>
+      <h3>Document Print</h3>
+      <p>PDF and other document printing services.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-section" id="how">
+  <div class="section-heading">
+    <h2>How It Works</h2>
+    <p>Three simple steps to get started.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Create Account</h3>
+      <p>Register with your email address and password.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Choose Service</h3>
+      <p>Select the printing service you need.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Contact Us</h3>
+      <p>Contact us to confirm your printing requirements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="account">
+  <div class="section-heading">
+    <h2>Your Account</h2>
+    <p>Sign up or login to your PrintWithSagor account.</p>
+  </div>
+
+  <div class="auth-wrap">
+    <div class="panel">
+      <h3>Create Account</h3>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Minimum 6 characters">
+      </div>
+      <button class="gold-btn full" onclick="signup()">Sign Up</button>
+      <div class="message" id="signupMessage"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Login</h3>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+      </div>
+      <button class="gold-btn full" onclick="login()">Login</button>
+      <div class="message" id="loginMessage"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="max-width:950px;margin:25px auto 0;text-align:center">
+    <h3>Account Information</h3>
+    <p id="accountStatus">You are not logged in.</p>
+    <button class="gold-btn" onclick="logout()">Logout</button>
+  </div>
+</section>
+
+<section class="section dark-section" id="order">
+  <div class="section-heading">
+    <h2>Order Preview</h2>
+    <p>Enter your printing requirements.</p>
+  </div>
+
+  <div class="panel" style="max-width:700px;margin:auto">
+    <div class="field">
+      <label>Your Name</label>
+      <input type="text" id="customerName" placeholder="Enter your name">
+    </div>
+    <div class="field">
+      <label>Mobile Number</label>
+      <input type="tel" id="customerPhone" placeholder="Enter mobile number">
+    </div>
+    <div class="field">
+      <label>Select Service</label>
+      <select id="service">
+        <option value="">Choose a service</option>
+        <option>Photocopy</option>
+        <option>Colour Print</option>
+        <option>Photo Print</option>
+        <option>Document Print</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Quantity</label>
+      <input type="number" id="quantity" min="1" placeholder="Number of pages or copies">
+    </div>
+    <div class="field">
+      <label>Additional Details</label>
+      <textarea id="details" placeholder="Write your requirements"></textarea>
+    </div>
+    <button class="gold-btn full" onclick="previewOrder()">Preview Requirements</button>
+    <div class="message" id="orderMessage"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Let's Make Your Prints Special</h2>
+  <p>Thank you for choosing PrintWithSagor.</p>
+  <a href="#services" class="gold-btn">Explore Services</a>
+</section>
+
+<footer>
+  <div class="logo">PrintWithSagor</div>
+  <p>Premium Printing Experience</p>
+  <p>© 2026 PrintWithSagor. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/" target="_blank">WhatsApp</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+
+function previewOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const service = document.getElementById("service").value;
+  const quantity = document.getElementById("quantity").value;
+
+  const message = document.getElementById("orderMessage");
+
+  if (!name || !phone || !service || !quantity || Number(quantity) < 1) {
+    message.textContent = "Please fill all required fields correctly.";
+    return;
+  }
+
+  message.textContent =
+    "Preview ready for " + name + ": " + service +
+    ", Quantity: " + quantity +
+    ". This is only a preview; no order has been submitted.";
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAbVQFbAvGQrlNZ2WgNP-vY_ko0fQhfEc8",
+  authDomain: "printwithsagor.firebaseapp.com",
+  projectId: "printwithsagor",
+  storageBucket: "printwithsagor.firebasestorage.app",
+  messagingSenderId: "302442048382",
+  appId: "1:302442048382:web:a6fb28492c4dca3736e12f",
+  measurementId: "G-LKXTG15LGE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.signup = async function() {
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const message = document.getElementById("signupMessage");
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+window.login = async function() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Login successful!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+window.logout = async function() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    document.getElementById("accountStatus").textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, (user) => {
+  const status = document.getElementById("accountStatus");
+
+  if (user) {
+    status.textContent = "Logged in as: " + user.email;
+  } else {
+    status.textContent = "You are not logged in.";
+  }
+});
+</script>
+
+</body>
+</html>
