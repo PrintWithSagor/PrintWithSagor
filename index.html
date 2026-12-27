@@ -401,6 +401,19 @@ footer strong { color:var(--gold); }
 </div>
 
 <section class="hero" id="home">
+  <section id="adminPanel" style="display:none;min-height:100vh;background:#080808;color:white;padding:30px 5%;">
+  <h1 style="color:#d4af37;text-align:center;">ADMIN DASHBOARD</h1>
+
+  <div style="max-width:1000px;margin:25px auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <h2>Customer Orders</h2>
+      <button class="gold-btn" onclick="loadAdminOrders()">Refresh Orders</button>
+      <button class="gold-btn" onclick="closeAdminPanel()">Close Dashboard</button>
+    </div>
+
+    <div id="adminOrders" style="margin-top:20px;"></div>
+  </div>
+</section>
   <div class="hero-content">
     <div class="tag">YOUR DIGITAL PRINTING PARTNER</div>
     <h1>Print Your Ideas<br>With <span>Style.</span></h1>
@@ -609,24 +622,38 @@ const db = getFirestore(app);
   try {
     const snapshot = await getDocs(collection(db, "orders"));
 
-    let result = "CUSTOMER ORDERS\n\n";
+let result = "";
 
-    snapshot.forEach((doc) => {
-      const order = doc.data();
-      result += "Name: " + order.name + "\n";
-      result += "Phone: " + order.phone + "\n";
-      result += "Service: " + order.service + "\n";
-      result += "Quantity: " + order.quantity + "\n";
-      result += "Details: " + order.details + "\n";
-      result += "-------------------\n";
-    });
+if (snapshot.empty) {
+  result = "<p>No orders found.</p>";
+} else {
+  snapshot.forEach((doc) => {
+    const order = doc.data();
 
-    alert(result || "No orders found");
+    result += `
+      <div style="background:#222;padding:15px;margin:12px 0;border:1px solid #d4af37;border-radius:10px;">
+        <h3 style="color:#d4af37;">${order.name || "No Name"}</h3>
+        <p>Phone: ${order.phone || "-"}</p>
+        <p>Service: ${order.service || "-"}</p>
+        <p>Quantity: ${order.quantity || "-"}</p>
+        <p>Details: ${order.details || "-"}</p>
+      </div>`;
+  });
+}
+
+document.getElementById("adminOrders").innerHTML = result;
+document.getElementById("adminPanel").style.display = "block";
   } catch (error) {
     alert("Error: " + error.message);
   }
 };
-window.adminLogin = async function() {
+window.adminLogin = async function() {} catch (error) {
+  alert("Login Failed: " + error.message);
+}
+};
+  window.closeAdminPanel = function() {
+  document.getElementById("adminPanel").style.display = "none";
+};
   const email = prompt("Enter Admin Email:");
 
   if (email !== "sagor040125@gmail.com") {
